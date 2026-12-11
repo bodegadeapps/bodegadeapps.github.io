@@ -167,6 +167,7 @@ footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
 
 
 /* carrusel */
+.car-leyenda{display:none}
 .car{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center;max-width:1000px;margin:0 auto;outline:none}
 .car-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .car-lista button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:18px;align-items:flex-start;padding:16px 20px;border-radius:18px;position:relative;overflow:hidden;transition:background .25s}
@@ -197,15 +198,19 @@ footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
 .car-puntos button.act{width:30px;background:var(--naranja)}
 .car-puntos button:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
 @media (max-width:960px){
-  .car{grid-template-columns:1fr;gap:28px}
-  .car-visor{order:-1}
-  .car-lista li:not(.act) small{display:none}
+  .car{grid-template-columns:1fr;gap:0}
+  .car-textos{display:none}
   .car-flecha.izq{left:calc(50% - 210px)}.car-flecha.der{right:calc(50% - 210px)}
+  .car-leyenda{display:block;position:relative;z-index:2;text-align:center;max-width:400px;margin:-34px auto 0;padding:46px 24px 22px;border-radius:0 0 28px 28px;background:linear-gradient(180deg,rgba(255,247,240,0) 0,var(--bg) 38px);min-height:190px;transition:opacity .25s}
+  .car-leyenda.cambia{opacity:0}
+  .ley-n{font-weight:800;font-size:14px;letter-spacing:.1em;color:var(--naranja);margin-bottom:6px}
+  .car-leyenda b{display:block;font-size:22px;letter-spacing:-.01em}
+  .car-leyenda p{margin:8px 0 0;color:var(--ink2);font-size:16px;line-height:1.5}
+  .car-puntos{margin-top:6px}
 }
 @media (max-width:520px){
   .car-cel{width:250px}
   .car-flecha.izq{left:2px}.car-flecha.der{right:2px}
-  .car-lista button{padding:14px 16px}
 }
 @media (prefers-reduced-motion:reduce){.car-pista img,.car-lista small{transition:none}.car.auto .car-lista li.act button::after{animation:none}}
 
@@ -386,6 +391,7 @@ footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
           </div>
         </div>
         <button type="button" class="car-flecha der" id="car-next" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="car-leyenda" id="car-leyenda" aria-live="polite"><div class="ley-n" id="ley-n"></div><b id="ley-t"></b><p id="ley-d"></p></div>
         <div class="car-puntos" id="car-puntos" role="tablist" aria-label="Elegir pantalla"></div>
       </div>
     </div>
@@ -506,7 +512,15 @@ footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
     car.style.setProperty('--dur',DUR+'ms');
     imgs.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Pantalla '+(k+1)+' de '+n);b.addEventListener('click',function(){ir(k,true)});puntos.appendChild(b)});
     var pts=[].slice.call(puntos.children);
+    var ley=document.getElementById('car-leyenda'),lt=document.getElementById('ley-t'),ld=document.getElementById('ley-d'),ln=document.getElementById('ley-n'),primera=true;
+    function leyenda(){
+      var b=items[i];
+      var poner=function(){lt.textContent=b.querySelector('b').textContent;ld.textContent=b.querySelector('small').textContent;ln.textContent=(i+1)+' / '+n;ley.classList.remove('cambia')};
+      if(primera||reduce){primera=false;poner();return}
+      ley.classList.add('cambia');setTimeout(poner,220);
+    }
     function pintar(){
+      leyenda();
       imgs.forEach(function(e,k){e.classList.toggle('act',k===i)});
       items.forEach(function(e,k){e.classList.toggle('act',k===i)});
       pts.forEach(function(e,k){e.classList.toggle('act',k===i);e.setAttribute('aria-selected',k===i)});
