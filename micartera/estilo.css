@@ -10,5 +10,6 @@ p, li { color:var(--ink); }
 .sub { color:var(--muted); font-size:18px; }
 .tarjeta { background:#fff; border:1px solid var(--linea); border-radius:18px; padding:18px 20px; margin:16px 0; }
 a { color:var(--acento); }
+.icono { object-fit:cover; background:none; }
 footer { margin-top:40px; color:var(--muted); font-size:14px; border-top:1px solid var(--linea); padding-top:16px; }
 ul { padding-left:22px; }
