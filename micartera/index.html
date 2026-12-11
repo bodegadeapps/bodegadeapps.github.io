@@ -165,6 +165,50 @@ footer a:hover{color:var(--naranja)}
 footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
 .legal{border-top:1px solid var(--linea);margin-top:30px;padding-top:20px;color:var(--muted);font-size:13.5px}
 
+
+/* carrusel */
+.car{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center;max-width:1000px;margin:0 auto;outline:none}
+.car-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.car-lista button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:18px;align-items:flex-start;padding:16px 20px;border-radius:18px;position:relative;overflow:hidden;transition:background .25s}
+.car-lista button:hover{background:rgba(194,65,12,.06)}
+.car-lista button:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+.car-lista .n{flex:none;font-weight:800;font-size:15px;color:#c9b3a2;margin-top:3px;transition:color .25s}
+.car-lista b{display:block;font-size:19px;letter-spacing:-.01em;color:var(--ink2);transition:color .25s}
+.car-lista small{display:block;max-height:0;opacity:0;overflow:hidden;color:var(--ink2);font-size:16px;line-height:1.5;transition:max-height .45s ease,opacity .35s,margin .35s}
+.car-lista li.act button{background:#fff;box-shadow:0 18px 36px -22px rgba(120,60,10,.45);border:1px solid var(--linea)}
+.car-lista li.act .n{color:var(--naranja)}
+.car-lista li.act b{color:var(--ink)}
+.car-lista li.act small{max-height:140px;opacity:1;margin-top:6px}
+.car-lista li.act button::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;border-radius:3px;background:var(--naranja);transform-origin:left;transform:scaleX(0)}
+.car.auto .car-lista li.act button::after{animation:carprog var(--dur,6s) linear forwards}
+@keyframes carprog{to{transform:scaleX(1)}}
+.car-visor{position:relative;display:flex;flex-direction:column;align-items:center}
+.car-visor::before{content:"";position:absolute;inset:6% -6% 10%;background:radial-gradient(closest-side,#ffd9b8 0,transparent 100%);z-index:0}
+.car-cel{position:relative;z-index:1;width:300px;touch-action:pan-y}
+.car-pista{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:540/1104;background:#fff}
+.car-pista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform .8s ease;border-radius:0}
+.car-pista img.act{opacity:1;transform:none}
+.car-flecha{position:absolute;top:46%;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px -10px rgba(80,40,10,.4);transition:transform .15s,color .15s}
+.car-flecha:hover{color:var(--naranja);transform:scale(1.08)}
+.car-flecha svg{width:22px;height:22px}
+.car-flecha.izq{left:-6px}.car-flecha.der{right:-6px}
+.car-puntos{display:flex;gap:8px;margin-top:26px;position:relative;z-index:2}
+.car-puntos button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:9px;background:#e4cdb9;transition:width .3s,background .3s}
+.car-puntos button.act{width:30px;background:var(--naranja)}
+.car-puntos button:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+@media (max-width:960px){
+  .car{grid-template-columns:1fr;gap:28px}
+  .car-visor{order:-1}
+  .car-lista li:not(.act) small{display:none}
+  .car-flecha.izq{left:calc(50% - 210px)}.car-flecha.der{right:calc(50% - 210px)}
+}
+@media (max-width:520px){
+  .car-cel{width:250px}
+  .car-flecha.izq{left:2px}.car-flecha.der{right:2px}
+  .car-lista button{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){.car-pista img,.car-lista small{transition:none}.car.auto .car-lista li.act button::after{animation:none}}
+
 .rev{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rev.ok{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -310,19 +354,40 @@ footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
   </div>
 </section>
 
-<!-- PANTALLAS -->
-<section>
+<!-- PANTALLAS: carrusel -->
+<section id="pantallas">
   <div class="wrap">
     <div class="cab rev">
       <span class="eyebrow">Así se ve</span>
-      <h2>Clara, rápida y pensada para el celular</h2>
-      <p>Capturas reales de la app, con datos de ejemplo.</p>
+      <h2>Recorré la app antes de instalarla</h2>
+      <p>Capturas reales de MiCartera, con datos de ejemplo.</p>
     </div>
-    <div class="pantallas">
-      <div class="pant rev"><div class="cel"><img src="img/inicio-claro.jpg" alt="Inicio: para cobrar hoy y lista de clientes" width="540" height="1104" loading="lazy"></div><h3>Tu día de un vistazo</h3><p>Lo que vence hoy, el avance del cobro y tus clientes con su estado.</p></div>
-      <div class="pant rev"><div class="cel"><img src="img/ficha.jpg" alt="Ficha de un cliente con su venta, cuotas pagas y botón de cobrar" width="540" height="1104" loading="lazy"></div><h3>Ficha del cliente</h3><p>Llamá, escribile o ubicalo en el mapa. Cobrá con un toque.</p></div>
-      <div class="pant rev"><div class="cel"><img src="img/avisos.jpg" alt="Avisos de morosos con botón para reclamar por WhatsApp" width="540" height="1104" loading="lazy"></div><h3>Avisos de morosos</h3><p>Quién se atrasó, cuánto debe y un botón para reclamar.</p></div>
-      <div class="pant rev"><div class="cel"><img src="img/semana.jpg" alt="Semana de cobro con lo cobrado y lo que vence en los próximos días" width="540" height="1104" loading="lazy"></div><h3>Semana de cobro</h3><p>Lo cobrado, lo que falta y la caja del mes, siempre al día.</p></div>
+    <div class="car rev" id="car" role="region" aria-roledescription="carrusel" aria-label="Pantallas de MiCartera" tabindex="0">
+      <div class="car-textos">
+        <ol class="car-lista" id="car-lista">
+          <li><button type="button" data-i="0"><span class="n">01</span><span><b>Tu día de un vistazo</b><small>Al abrir la app ves cuánto hay para cobrar hoy, cuántas cuotas vencen y cuántos morosos hay. Debajo, tus clientes con su estado.</small></span></button></li>
+          <li><button type="button" data-i="1"><span class="n">02</span><span><b>La ficha de cada cliente</b><small>Llamalo, escribile por WhatsApp o ubicalo en el mapa. Ves el plan, las cuotas pagas y cobrás con un toque.</small></span></button></li>
+          <li><button type="button" data-i="2"><span class="n">03</span><span><b>Avisos de morosos</b><small>Quién se atrasó, cuánto debe y hace cuántos días. Un botón para reclamar por WhatsApp con el mensaje ya armado.</small></span></button></li>
+          <li><button type="button" data-i="3"><span class="n">04</span><span><b>Semana de cobro</b><small>Lo cobrado, lo que falta y la caja del mes. Mirá las cuotas de los próximos 7 días para organizar tu ruta.</small></span></button></li>
+          <li><button type="button" data-i="4"><span class="n">05</span><span><b>Modo oscuro</b><small>Cómoda de noche y con menos gasto de batería. Se adapta a tu celular o la cambiás cuando quieras.</small></span></button></li>
+          <li><button type="button" data-i="5"><span class="n">06</span><span><b>Seguridad y marca propia</b><small>PIN y huella, copia en tu Google Drive, y tu logo y colores en la app y los recibos.</small></span></button></li>
+        </ol>
+      </div>
+      <div class="car-visor">
+        <button type="button" class="car-flecha izq" id="car-prev" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="car-cel cel" id="car-cel">
+          <div class="car-pista" id="car-pista">
+            <img src="img/inicio-claro.jpg" alt="Inicio: para cobrar hoy y lista de clientes" width="540" height="1104">
+            <img src="img/ficha.jpg" alt="Ficha de un cliente con su venta y botón de cobrar" width="540" height="1104" loading="lazy">
+            <img src="img/avisos.jpg" alt="Avisos de morosos con botón para reclamar por WhatsApp" width="540" height="1104" loading="lazy">
+            <img src="img/semana.jpg" alt="Semana de cobro con lo cobrado y lo que vence" width="540" height="1104" loading="lazy">
+            <img src="img/inicio-oscuro.jpg" alt="Pantalla de inicio en modo oscuro" width="540" height="1104" loading="lazy">
+            <img src="img/mas.jpg" alt="Pantalla Más con seguridad y licencia" width="540" height="1104" loading="lazy">
+          </div>
+        </div>
+        <button type="button" class="car-flecha der" id="car-next" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="car-puntos" id="car-puntos" role="tablist" aria-label="Elegir pantalla"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -429,6 +494,46 @@ footer p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:340px}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ok');io.unobserve(e.target)}})},{threshold:.12});
     els.forEach(function(e){io.observe(e)});
   } else els.forEach(function(e){e.classList.add('ok')});
+
+  // carrusel de pantallas
+  (function(){
+    var car=document.getElementById('car'); if(!car)return;
+    var imgs=[].slice.call(document.querySelectorAll('#car-pista img'));
+    var items=[].slice.call(document.querySelectorAll('#car-lista li'));
+    var puntos=document.getElementById('car-puntos');
+    var n=imgs.length, i=0, timer=null, DUR=6000, pausa=false;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    car.style.setProperty('--dur',DUR+'ms');
+    imgs.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Pantalla '+(k+1)+' de '+n);b.addEventListener('click',function(){ir(k,true)});puntos.appendChild(b)});
+    var pts=[].slice.call(puntos.children);
+    function pintar(){
+      imgs.forEach(function(e,k){e.classList.toggle('act',k===i)});
+      items.forEach(function(e,k){e.classList.toggle('act',k===i)});
+      pts.forEach(function(e,k){e.classList.toggle('act',k===i);e.setAttribute('aria-selected',k===i)});
+    }
+    function reiniciar(){
+      car.classList.remove('auto'); void car.offsetWidth;
+      clearTimeout(timer);
+      if(reduce||pausa)return;
+      car.classList.add('auto');
+      timer=setTimeout(function(){ir(i+1,false)},DUR);
+    }
+    function ir(k,manual){i=(k+n)%n;pintar();if(manual&&!reduce){}reiniciar()}
+    items.forEach(function(li){li.querySelector('button').addEventListener('click',function(){ir(+this.getAttribute('data-i'),true)})});
+    document.getElementById('car-prev').addEventListener('click',function(){ir(i-1,true)});
+    document.getElementById('car-next').addEventListener('click',function(){ir(i+1,true)});
+    car.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){ir(i+1,true)}else if(e.key==='ArrowLeft'){ir(i-1,true)}});
+    car.addEventListener('mouseenter',function(){pausa=true;car.classList.remove('auto');clearTimeout(timer)});
+    car.addEventListener('mouseleave',function(){pausa=false;reiniciar()});
+    // deslizar con el dedo
+    var cel=document.getElementById('car-cel'),x0=null;
+    cel.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    cel.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)ir(i+(dx<0?1:-1),true)});
+    // solo avanza solo cuando se ve en pantalla
+    var vis=false;
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){pausa=false;reiniciar()}else{pausa=true;car.classList.remove('auto');clearTimeout(timer)}},{threshold:.35}).observe(car)}
+    pintar();
+  })();
   // versión, tamaño y huella del APK publicado
   fetch('descargas/version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
     if(!v)return;
