@@ -20,7 +20,7 @@
 
   <h2>Qué información maneja la app</h2>
   <ul>
-    <li><b>Datos que vos cargás:</b> nombre del emprendimiento, nombres, teléfonos y direcciones de tus clientes, ventas y pagos. Quedan en el almacenamiento de la app, cifrados con una llave que se abre con tu PIN. Sin el PIN, el código de recuperación o tu cuenta de Google (si activás esa opción) nadie puede leerlos.</li>
+    <li><b>Datos que vos cargás:</b> nombre del emprendimiento, nombres, teléfonos y direcciones de tus clientes, ventas y pagos. Quedan en el almacenamiento de la app, cifrados con una llave que se abre con tu PIN o patrón. Sin el PIN, el código de recuperación o tu cuenta de Google (si activás esa opción) nadie puede leerlos.</li>
     <li><b>Logo y colores</b> que elijas para tu emprendimiento: se guardan en tu celular.</li>
     <li><b>Código del dispositivo:</b> un identificador generado en el celular para validar la licencia. Se usa solo dentro de la app y para que puedas pedir tu licencia por WhatsApp o correo si decidís hacerlo.</li>
   </ul>
@@ -28,7 +28,7 @@
   <h2>Cuenta de Google y copia de seguridad (opcional)</h2>
   <p>Si elegís conectar tu cuenta de Google, la app pide un solo permiso: acceso a su <b>carpeta privada de datos de aplicación en Google Drive</b> (<code>drive.appdata</code>). Esa carpeta no se mezcla con tus archivos y ninguna otra app puede leerla.</p>
   <ul>
-    <li>La app guarda ahí una copia <b>cifrada</b> de tus datos y, si activás la recuperación con Google, una llave de rescate para poder restablecer tu PIN.</li>
+    <li>La app guarda ahí una copia <b>cifrada</b> de tus datos y, si activás la recuperación con Google, una llave de rescate para poder restablecer tu PIN o patrón.</li>
     <li>La app no lee tus otros archivos de Drive, tu correo, tus contactos ni ningún otro dato de tu cuenta.</li>
     <li>El uso de la información recibida de las APIs de Google se ajusta a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</li>
     <li>Esa información <b>no se transfiere a terceros</b>, no se usa para publicidad y nadie la lee manualmente.</li>
@@ -62,7 +62,8 @@
   </ul>
 
   <h2>Seguridad</h2>
-  <p>Los datos se cifran con AES-256 antes de guardarse. Si olvidás tu PIN y no tenés el código de recuperación ni la recuperación con Google activada, <b>los datos no se pueden recuperar</b>: es una consecuencia de que solo vos tengas la llave.</p>
+  <p>Los datos se cifran con AES-256 antes de guardarse. Si olvidás tu PIN o patrón y no tenés el código de recuperación ni la recuperación con Google activada, <b>los datos no se pueden recuperar</b>: es una consecuencia de que solo vos tengas la llave.</p>
+  <p>Al empezar podés elegir un PIN de 4 números, un patrón, o no usar ninguno de los dos. Si omitís la clave, la app abre directo: tus datos siguen cifrados dentro del celular, pero quien use tu teléfono desbloqueado podrá verlos. Podés activar la clave cuando quieras desde Más → Seguridad.</p>
 
   <h2>Menores de edad</h2>
   <p>La app está pensada para personas adultas que gestionan un emprendimiento.</p>
