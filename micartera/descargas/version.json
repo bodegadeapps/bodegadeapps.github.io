@@ -1,9 +1,9 @@
 {
-  "version": "0.10.6",
-  "codigo": 24,
+  "version": "0.10.7",
+  "codigo": 25,
   "apk": "MiCartera.apk",
-  "notas": "Mensajes de WhatsApp editables, resumen diario en el tutorial y más privacidad",
-  "sha256": "626a6c1c7aea752fe47d08f8850cf8329070a8d15caf2d29b5233ed1773162e7",
+  "notas": "La prueba gratis ya no se reinicia al reinstalar la app",
+  "sha256": "8cec993a8ffc8e670215a5bc577c3deadb635e79b93f68e8073e07a581732b88",
   "bytes": 2855719,
   "fecha": "2026-12-15"
 }
