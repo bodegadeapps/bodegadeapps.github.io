@@ -1,9 +1,9 @@
 {
-  "version": "0.10.2",
-  "codigo": 20,
+  "version": "0.10.5",
+  "codigo": 23,
   "apk": "MiCartera.apk",
-  "notas": "",
-  "sha256": "e3b7f8de2e00af096ccf6778b2155bfa3b1765a63920fe10ebb3adb0592a376e",
+  "notas": "Pago de la licencia desde la app con Mercado Pago, nuevo nombre MiCartera V&C",
+  "sha256": "fb3acbcaaa49f8a90a1bc7838c17a864cc7f8a8f2ec63613b1611f48466779cd",
   "bytes": 2851623,
   "fecha": "2026-12-15"
 }
