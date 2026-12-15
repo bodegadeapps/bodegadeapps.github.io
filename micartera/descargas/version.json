@@ -1,9 +1,9 @@
 {
-  "version": "0.10.1",
-  "codigo": 19,
+  "version": "0.10.2",
+  "codigo": 20,
   "apk": "MiCartera.apk",
   "notas": "",
-  "sha256": "a4a5347c60559c671ffb0ad5328cc7b6c67862b68babf318203e8c8fcfd5602f",
+  "sha256": "e3b7f8de2e00af096ccf6778b2155bfa3b1765a63920fe10ebb3adb0592a376e",
   "bytes": 2851623,
-  "fecha": "2026-12-11"
+  "fecha": "2026-12-15"
 }
