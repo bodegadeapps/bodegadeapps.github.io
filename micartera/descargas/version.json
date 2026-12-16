@@ -1,9 +1,14 @@
 {
-  "version": "0.10.7",
-  "codigo": 25,
+  "version": "0.10.8",
+  "codigo": 26,
   "apk": "MiCartera.apk",
-  "notas": "La prueba gratis ya no se reinicia al reinstalar la app",
-  "sha256": "8cec993a8ffc8e670215a5bc577c3deadb635e79b93f68e8073e07a581732b88",
-  "bytes": 2855719,
-  "fecha": "2026-12-15"
+  "notas": "Buscador por NT mejorado y avisos de versión nueva automáticos",
+  "cambios": [
+    "Buscador por NT mejorado",
+    "Actualizaciones al abrir la app",
+    "Te contamos qué cambió"
+  ],
+  "sha256": "3d826740dab90d83ee8311d3dcccd4f0c9a09daa3eb43ab1d1e5560efff3d955",
+  "bytes": 2859887,
+  "fecha": "2026-12-16"
 }
