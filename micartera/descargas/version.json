@@ -1,12 +1,12 @@
 {
-  "version": "0.10.9",
-  "codigo": 27,
+  "version": "0.10.10",
+  "codigo": 28,
   "apk": "MiCartera.apk",
-  "notas": "Más seguridad al recuperar el acceso con Google",
+  "notas": "Mejoras en pagos y licencias",
   "cambios": [
-    "Recuperar el acceso, más seguro"
+    "Pagos y licencias más claros"
   ],
-  "sha256": "eb1b1f58223a126c86060c502ed87df18f0f39ff179bfd4add13f7e75885ad9f",
+  "sha256": "90098c977fbafc676fe59e0cc68ca607a5032f5f684aa85372859b68d8f1b15b",
   "bytes": 2859887,
-  "fecha": "2026-12-16"
+  "fecha": "2026-12-18"
 }
