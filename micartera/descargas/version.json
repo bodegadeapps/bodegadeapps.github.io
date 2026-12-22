@@ -1,12 +1,13 @@
 {
-  "version": "0.10.10",
-  "codigo": 28,
+  "version": "0.10.11",
+  "codigo": 29,
   "apk": "MiCartera.apk",
-  "notas": "Mejoras en pagos y licencias",
+  "notas": "Más ágil al tocar y mejor con datos largos",
   "cambios": [
-    "Pagos y licencias más claros"
+    "Botones que responden al instante",
+    "Montos más claros"
   ],
-  "sha256": "90098c977fbafc676fe59e0cc68ca607a5032f5f684aa85372859b68d8f1b15b",
+  "sha256": "35d57e613d2ead216262828ff0b83b7a70a356a99c1ee510152b7a8a9376b67b",
   "bytes": 2859887,
-  "fecha": "2026-12-18"
+  "fecha": "2026-12-22"
 }
